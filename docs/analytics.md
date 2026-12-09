@@ -4,11 +4,11 @@ This project uses Google Analytics 4 only for basic public-site traffic visibili
 
 ## Current Configuration
 
-- Analytics account: `LevNikolaevich`
-- Property: `LevNikolaevich Insights`
-- Web data stream: `Civil Resistance Skills`
+- Analytics account: `Civic Skills Lab` (separate from the maintainer's personal account)
+- Property: `Civic Skills Lab`
+- Web data stream: `Civic Skills Lab`
 - Site URL: `https://civic-skills-lab.org/`
-- Measurement ID: `G-8PKLYL41JQ`
+- Measurement ID: `G-30NSFDCXTN`
 - GitHub repository variable: `GA_MEASUREMENT_ID`
 
 The Measurement ID is a public site identifier, not an OAuth secret. OAuth client JSON files, refresh tokens, access tokens, ADC files, service-account keys, and local Google Cloud credentials must never be committed.
@@ -20,7 +20,7 @@ The site does not hard-code the Measurement ID in source. GitHub Actions reads `
 1. Update or confirm the repository variable:
 
    ```powershell
-   gh variable set GA_MEASUREMENT_ID --body "G-8PKLYL41JQ"
+   gh variable set GA_MEASUREMENT_ID --body "G-30NSFDCXTN"
    ```
 
 2. Rebuild and deploy GitHub Pages:
@@ -33,18 +33,18 @@ The site does not hard-code the Measurement ID in source. GitHub Actions reads `
 
    ```powershell
    $r = Invoke-WebRequest -Uri "https://civic-skills-lab.org/" -UseBasicParsing
-   $r.Content -match "G-8PKLYL41JQ"
+   $r.Content -match "G-30NSFDCXTN"
    ```
 
 ## Where To View Analytics
 
 In Google Analytics:
 
-- Open property `LevNikolaevich Insights`.
+- Open account and property `Civic Skills Lab`.
 - Use **Reports > Realtime** to confirm current visits after a deployment.
 - Use **Reports > Engagement > Pages and screens** to see which localized pages and domain pages are being visited.
 - Use **Reports > Acquisition > Traffic acquisition** to understand source and medium.
-- Use **Admin > Data streams > Civil Resistance Skills** to confirm stream settings, the Measurement ID, and the default URI.
+- Use **Admin > Data streams > Civic Skills Lab** to confirm stream settings, the Measurement ID, and the default URI.
 
 Useful URLs:
 
