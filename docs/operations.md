@@ -18,6 +18,47 @@ git branch --show-current
 gh repo view Civic-Skills-Lab/civil-resistance-skills --json nameWithOwner,visibility,defaultBranchRef,homepageUrl
 ```
 
+## GitHub App
+
+The organization also has a GitHub App for future automation and agent access.
+
+Non-secret identifiers:
+
+- App ID: `3524366`
+- Client ID: `Iv23lipP8LaU2lNv2k9r`
+- Intended owner: `Civic-Skills-Lab`
+- Intended repository scope: `Civic-Skills-Lab/civil-resistance-skills`
+
+The app private key is a secret. Keep the `.pem` file outside the repository or reference it from an ignored local file such as `.env.local`; never commit the key contents, downloaded key files, generated JWTs, or installation tokens.
+
+Recommended local pointer:
+
+```text
+GITHUB_APP_ID=3524366
+GITHUB_APP_CLIENT_ID=Iv23lipP8LaU2lNv2k9r
+GITHUB_APP_PRIVATE_KEY_PATH=C:\path\outside\repo\civic-skills-agent.private-key.pem
+```
+
+Current operational assumption: the repository is managed with normal `gh` user authentication. The GitHub App is available for future automation, but the Pages deployment does not depend on it.
+
+Minimum permissions for future repo-maintenance automation:
+
+- Metadata: read
+- Contents: read/write only if the app will create commits or update files
+- Pull requests: read/write only if the app will open or update PRs
+- Actions: read only for workflow status checks; write only if it must dispatch workflows
+- Pages: read for status checks; write only if it must manage Pages settings
+- Administration: avoid unless the app must create, transfer, rename, or delete repositories
+
+Useful non-secret checks:
+
+```powershell
+gh api /app/installations
+gh api repos/Civic-Skills-Lab/civil-resistance-skills/installation
+```
+
+If using the private key to mint installation tokens later, generate short-lived JWTs locally and avoid logging token values.
+
 ## GitHub Pages
 
 The public site is deployed from Astro source, not from committed build output.
