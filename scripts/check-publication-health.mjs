@@ -4,7 +4,7 @@ import dns from "node:dns/promises";
 
 const site = "https://civic-skills-lab.org";
 const repo = "Civic-Skills-Lab/civil-resistance-skills";
-const expectedMeasurementId = "G-8PKLYL41JQ";
+const expectedMeasurementId = "G-30NSFDCXTN";
 const expectedPagesHost = "civic-skills-lab.github.io";
 const expectedApexRecords = new Set([
   "185.199.108.153",

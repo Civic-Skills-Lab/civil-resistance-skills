@@ -128,10 +128,10 @@ Google Analytics details live in `docs/analytics.md`.
 
 Current setup:
 
-- GA4 property: `LevNikolaevich Insights`
-- Web stream: `Civil Resistance Skills`
+- GA4 account and property: `Civic Skills Lab`
+- Web stream: `Civic Skills Lab`
 - Stream default URI: `https://civic-skills-lab.org/`
-- Measurement ID: `G-8PKLYL41JQ`
+- Measurement ID: `G-30NSFDCXTN`
 - GitHub variable: `GA_MEASUREMENT_ID`
 
 Useful checks:
@@ -139,10 +139,8 @@ Useful checks:
 ```powershell
 gh variable list --repo Civic-Skills-Lab/civil-resistance-skills
 $response = Invoke-WebRequest -Uri "https://civic-skills-lab.org/" -UseBasicParsing
-$response.Content -match "G-8PKLYL41JQ"
+$response.Content -match "G-30NSFDCXTN"
 ```
-
-The Google Analytics Admin API currently sees the `Civil Resistance Skills` web stream under property `LevNikolaevich Insights`, with default URI `https://civic-skills-lab.org/` and Measurement ID `G-8PKLYL41JQ`.
 
 ## Google Search Console
 
